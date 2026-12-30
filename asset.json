@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "door-seal",
+  "title": "Door seal",
+  "description": "One adjustable soft door seal for Blender, for fridges, freezers and cabinets.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/door-seal",
+  "tags": [
+    "appliance",
+    "door",
+    "freezer",
+    "fridge",
+    "gasket",
+    "kitchen",
+    "modern",
+    "rubber",
+    "seal"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
