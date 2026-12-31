@@ -1,26 +1,68 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "door-seal",
   "title": "Door seal",
   "description": "One adjustable soft door seal for Blender, for fridges, freezers and cabinets.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/door-seal",
-  "tags": [
-    "appliance",
-    "door",
-    "freezer",
-    "fridge",
-    "gasket",
-    "kitchen",
-    "modern",
-    "rubber",
-    "seal"
-  ],
+  "tags": ["appliance", "door", "freezer", "fridge", "gasket", "kitchen", "modern", "rubber", "seal"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "seal-430-x-600", "name": "Seal 430 x 600", "offer": {"kind": "node_group", "name": "Door seal"}, "settings": {"Seed": 1}},
+    {
+      "id": "seal-560-x-1100",
+      "name": "Seal 560 x 1100",
+      "offer": {"kind": "node_group", "name": "Door seal"},
+      "settings": {"Seed": 2, "Width": 0.56, "Height": 1.1, "Seal width": 0.02, "Thickness": 0.014}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Door seal",
+        "kind": "node_group",
+        "file": "Door seal.blend",
+        "settings": [
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.43, "min": 0.05, "max": 3.0, "description": "Over the outside"},
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.6, "min": 0.05, "max": 3.0},
+          {"name": "Seal width", "type": "number", "unit": "m", "default": 0.016, "min": 0.006, "max": 0.05},
+          {
+            "name": "Thickness",
+            "type": "number",
+            "unit": "m",
+            "default": 0.01,
+            "min": 0.004,
+            "max": 0.04,
+            "description": "Away from the door"
+          },
+          {
+            "name": "Waviness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.25,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Old seals lose their shape"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Dirt", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0, "description": "In the pleat"},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.2, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Rubber"],
+        "attributes": ["UVMap", "cavity", "wear"]
+      },
+      {"name": "Door seal", "kind": "object", "file": "Door seal.blend"}
+    ]
   }
 }

@@ -12,7 +12,7 @@ One adjustable soft door seal for Blender, for fridges, freezers and cabinets.
 ## Quick start
 
 1. **For an adjustable one,** open `Door seal.blend`, or append the **Door seal** object to your scene. Select it and change the settings in its **Door seal** modifier.
-2. **For a ready-made one,** append it from the Hero, Standard or Background file.
+2. **For a common size,** use the settings under [Common sizes](#common-sizes).
 3. Replace the placeholder materials: **Rubber** goes with the soft plastics in [Plastic](https://github.com/StoryUniverseStudio/plastic).
 
 It stands upright. The origin is in the middle, where the back of the seal touches the door. Made and tested in Blender 5.3. Older versions haven't been tested.
@@ -31,26 +31,28 @@ It stands upright. The origin is in the middle, where the back of the seal touch
 | Rubber | The material |
 | Detail | Hero, Standard or Background |
 
-## Ready-made
+## Common sizes
+
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "seal-430-x-600:Hero"
+```
 
 | Object | Size |
 |---|---|
 | Seal 430 x 600 | For a small fridge |
 | Seal 560 x 1100 | For a taller one |
 
-Names, sizes and origins match in every file, so you can swap one level for another.
+Names, sizes and origins match at every level, so you can swap one level for another.
 
 ## Where the design comes from
 
 The section is an estimate, from general knowledge of magnetic fridge seals. It's made to go with [Mini fridge](https://github.com/StoryUniverseStudio/mini-fridge).
 
-## Rebuilding it
+## Changing the design
 
-From this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -73,4 +75,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.0.0:** first version
